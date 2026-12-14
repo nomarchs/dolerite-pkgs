@@ -19,5 +19,11 @@ There is no matching tag upstream. This is the commit that released the
 - Added the Dolerite copyright line to [LICENSE](LICENSE). The upstream
   copyright notice stays.
 
+## Earlier name
+
+Until 2026-12-14 the project was called Nomarchy: this repository was
+`nomarchs/nomarchy-pkgs` and the package repository `[nomarchy]` on
+`nomarchy.dev`. Releases up to `v0.1.0rc2` carry that name.
+
 Each `PKGBUILD` is covered by [LICENSE](LICENSE). The packaged software keeps
 its own license, as declared in `license=()` of each `PKGBUILD`.
