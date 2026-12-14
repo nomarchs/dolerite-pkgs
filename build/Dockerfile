@@ -1,5 +1,5 @@
 # ==============================================================================
-# Nomarchy Package Builder - x86_64 (Arch Linux)
+# Dolerite Package Builder - x86_64 (Arch Linux)
 # ==============================================================================
 
 # ------------------------------------------------------------------------------
@@ -28,7 +28,7 @@ RUN if [ "${TARGETARCH}" != "amd64" ]; then \
     printf '[options]\nHoldPkg = pacman glibc\nArchitecture = auto\nSigLevel = Required DatabaseOptional\nLocalFileSigLevel = Optional\n\n[core]\nInclude = /etc/pacman.d/mirrorlist\n\n[extra]\nInclude = /etc/pacman.d/mirrorlist\n' > /etc/pacman.conf
 
 # Builds take Arch's packages from Arch's own mirrors, whatever the channel:
-# Nomarchy follows Arch directly instead of a snapshot mirror.
+# Dolerite follows Arch directly instead of a snapshot mirror.
 RUN printf 'Server = https://geo.mirror.pkgbuild.com/$repo/os/$arch\nServer = https://mirror.rackspace.com/archlinux/$repo/os/$arch\n' > /etc/pacman.d/mirrorlist
 
 # Bootstrap keyring (required before pacstrap can verify packages)
@@ -93,7 +93,7 @@ RUN useradd -m -G wheel -s /bin/bash builder && \
 RUN sed -i 's/^#MAKEFLAGS=.*/MAKEFLAGS="-j$(nproc)"/' /etc/makepkg.conf && \
     sed -i 's/^COMPRESSZST=.*/COMPRESSZST=(zstd -c -z -q --threads=0 -)/' /etc/makepkg.conf && \
     sed -i "s|^PKGEXT=.*|PKGEXT='.pkg.tar.zst'|" /etc/makepkg.conf && \
-    sed -i 's|^#\?PACKAGER=.*|PACKAGER="Nomarchy <signing@nomarchy.dev>"|' /etc/makepkg.conf
+    sed -i 's|^#\?PACKAGER=.*|PACKAGER="Dolerite <signing@dolerite.dev>"|' /etc/makepkg.conf
 
 # Pacman wrapper that auto-resolves package conflicts (e.g. rustup vs rust).
 # makepkg only passes --noconfirm to pacman, which defaults to 'N' on conflict

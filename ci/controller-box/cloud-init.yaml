@@ -27,7 +27,7 @@ users:
 write_files:
   # defer: write after the users module has created the controller group,
   # otherwise chown to root:controller fails and the unit cannot read this.
-  - path: /etc/nomarchy-controller.env
+  - path: /etc/dolerite-controller.env
     permissions: "0640"
     owner: root:controller
     encoding: b64
@@ -36,13 +36,13 @@ write_files:
 
 runcmd:
   - chage -d "$(date +%F)" -M -1 root
-  - chown root:controller /etc/nomarchy-controller.env && chmod 0640 /etc/nomarchy-controller.env
-  - git clone --depth 1 --branch __BRANCH__ __REPO_URL__ /opt/nomarchy-pkgs
-  - mkdir -p /run/nomarchy-controller && chown controller:controller /run/nomarchy-controller
-  - echo "d /run/nomarchy-controller 0755 controller controller -" > /etc/tmpfiles.d/nomarchy-controller.conf
+  - chown root:controller /etc/dolerite-controller.env && chmod 0640 /etc/dolerite-controller.env
+  - git clone --depth 1 --branch __BRANCH__ __REPO_URL__ /opt/dolerite-pkgs
+  - mkdir -p /run/dolerite-controller && chown controller:controller /run/dolerite-controller
+  - echo "d /run/dolerite-controller 0755 controller controller -" > /etc/tmpfiles.d/dolerite-controller.conf
   # runcmd is executed by /bin/sh: no brace expansion.
-  - cp /opt/nomarchy-pkgs/ci/controller-box/nomarchy-controller.service /opt/nomarchy-pkgs/ci/controller-box/nomarchy-controller.timer /etc/systemd/system/
-  - cp /opt/nomarchy-pkgs/ci/controller-box/nomarchy-dispatch@.service /opt/nomarchy-pkgs/ci/controller-box/nomarchy-dispatch-sync-hourly.timer /opt/nomarchy-pkgs/ci/controller-box/nomarchy-dispatch-sync-six-hourly.timer /opt/nomarchy-pkgs/ci/controller-box/nomarchy-dispatch-sync-rebuilds.timer /opt/nomarchy-pkgs/ci/controller-box/nomarchy-dispatch-builder-images.timer /etc/systemd/system/
+  - cp /opt/dolerite-pkgs/ci/controller-box/dolerite-controller.service /opt/dolerite-pkgs/ci/controller-box/dolerite-controller.timer /etc/systemd/system/
+  - cp /opt/dolerite-pkgs/ci/controller-box/dolerite-dispatch@.service /opt/dolerite-pkgs/ci/controller-box/dolerite-dispatch-sync-hourly.timer /opt/dolerite-pkgs/ci/controller-box/dolerite-dispatch-sync-six-hourly.timer /opt/dolerite-pkgs/ci/controller-box/dolerite-dispatch-sync-rebuilds.timer /opt/dolerite-pkgs/ci/controller-box/dolerite-dispatch-builder-images.timer /etc/systemd/system/
   - systemctl daemon-reload
-  - systemctl enable --now nomarchy-controller.timer
-  - systemctl enable --now nomarchy-dispatch-sync-hourly.timer nomarchy-dispatch-sync-six-hourly.timer nomarchy-dispatch-sync-rebuilds.timer nomarchy-dispatch-builder-images.timer
+  - systemctl enable --now dolerite-controller.timer
+  - systemctl enable --now dolerite-dispatch-sync-hourly.timer dolerite-dispatch-sync-six-hourly.timer dolerite-dispatch-sync-rebuilds.timer dolerite-dispatch-builder-images.timer

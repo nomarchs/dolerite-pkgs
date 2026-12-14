@@ -5,7 +5,7 @@ set -euo pipefail
 BUILD_ROOT=$(realpath "${BASH_SOURCE[0]%/*}/..")
 scratch=$(mktemp -d)
 trap 'rm -rf "$scratch"' EXIT
-fixture=$scratch/src/nomarchy
+fixture=$scratch/src/dolerite
 
 # Every source path the settings recipes install by name.
 mapfile -t files < "$BUILD_ROOT/tests/fixtures/settings-source-files"
@@ -15,29 +15,29 @@ for path in "${files[@]}"; do
 done
 
 fixtures=$BUILD_ROOT/tests/fixtures/settings-boot
-# Nomarchy's HOOKS line, as v4.0.4 ships it (nomarchy_hooks-v4.0.4.conf).
-nomarchy_hooks='base udev plymouth keyboard autodetect microcode modconf kms keymap consolefont block encrypt filesystems fsck btrfs-overlayfs'
-cp "$fixtures/nomarchy_hooks-v4.0.4.conf" "$fixture/etc/mkinitcpio.conf.d/nomarchy_hooks.conf"
+# Dolerite's HOOKS line, as v4.0.4 ships it (dolerite_hooks-v4.0.4.conf).
+dolerite_hooks='base udev plymouth keyboard autodetect microcode modconf kms keymap consolefont block encrypt filesystems fsck btrfs-overlayfs'
+cp "$fixtures/dolerite_hooks-v4.0.4.conf" "$fixture/etc/mkinitcpio.conf.d/dolerite_hooks.conf"
 
-for recipe in nomarchy-settings; do
+for recipe in dolerite-settings; do
   for target_arch in aarch64 x86_64; do
     (
-      export CARCH=$target_arch NOMARCHY_SRC=$fixture
+      export CARCH=$target_arch DOLERITE_SRC=$fixture
       export srcdir=$scratch/src pkgdir=$scratch/$recipe-$target_arch
       backup=()
       # shellcheck disable=SC1090 # Exercise each recipe's actual package function.
       source "$BUILD_ROOT/pkgbuilds/$recipe/PKGBUILD"
       package
 
-      for path in etc/mkinitcpio.conf.d/nomarchy_hooks.conf \
-        etc/limine-entry-tool.d/nomarchy-defaults.conf \
-        etc/limine-entry-tool.d/nomarchy-uki.conf; do
+      for path in etc/mkinitcpio.conf.d/dolerite_hooks.conf \
+        etc/limine-entry-tool.d/dolerite-defaults.conf \
+        etc/limine-entry-tool.d/dolerite-uki.conf; do
         printf '%s\n' "${backup[@]}" | grep -Fxq "$path"
       done
-      for path in etc/limine-entry-tool.d/nomarchy-defaults.conf etc/limine-entry-tool.d/nomarchy-uki.conf; do
+      for path in etc/limine-entry-tool.d/dolerite-defaults.conf etc/limine-entry-tool.d/dolerite-uki.conf; do
         cmp "$fixture/$path" "$pkgdir/$path"
       done
-      hooks_conf=etc/mkinitcpio.conf.d/nomarchy_hooks.conf
+      hooks_conf=etc/mkinitcpio.conf.d/dolerite_hooks.conf
       if [[ $CARCH == aarch64 ]]; then
         grep -Fxq 'if [[ " ${HOOKS[*]:-} " != *" asahi "* ]]; then' "$pkgdir/$hooks_conf"
         bash -n "$pkgdir/$hooks_conf"
@@ -45,14 +45,14 @@ for recipe in nomarchy-settings; do
         cmp "$fixture/$hooks_conf" "$pkgdir/$hooks_conf"
       fi
       for template in default.conf limine.conf; do
-        cmp "$fixture/default/limine/$template" "$pkgdir/usr/share/nomarchy/default/limine/$template"
+        cmp "$fixture/default/limine/$template" "$pkgdir/usr/share/dolerite/default/limine/$template"
       done
-      if printf '%s\n' "${backup[@]}" | grep -Fxq etc/mkinitcpio.conf.d/00-nomarchy-hooks.conf; then
-        echo 'FAIL: backup names a 00-nomarchy-hooks.conf the source does not ship' >&2
+      if printf '%s\n' "${backup[@]}" | grep -Fxq etc/mkinitcpio.conf.d/00-dolerite-hooks.conf; then
+        echo 'FAIL: backup names a 00-dolerite-hooks.conf the source does not ship' >&2
         exit 1
       fi
-      if printf '%s\n' "${backup[@]}" | grep -Fxq etc/sysctl.d/90-nomarchy-arp.conf; then
-        echo 'FAIL: backup names a 90-nomarchy-arp.conf the source does not ship' >&2
+      if printf '%s\n' "${backup[@]}" | grep -Fxq etc/sysctl.d/90-dolerite-arp.conf; then
+        echo 'FAIL: backup names a 90-dolerite-arp.conf the source does not ship' >&2
         exit 1
       fi
       # The installer owns the machine-specific live configuration.
@@ -64,7 +64,7 @@ for recipe in nomarchy-settings; do
       cmp "$fixture/config/autostart/limine-snapper-notify.desktop" \
         "$pkgdir/etc/skel/.config/autostart/limine-snapper-notify.desktop"
       cmp "$fixture/config/autostart/limine-snapper-notify.desktop" \
-        "$pkgdir/usr/share/nomarchy/config/autostart/limine-snapper-notify.desktop"
+        "$pkgdir/usr/share/dolerite/config/autostart/limine-snapper-notify.desktop"
 
       thunderbolt=etc/mkinitcpio.conf.d/thunderbolt_module.conf
       if [[ $CARCH == aarch64 ]]; then
@@ -85,23 +85,23 @@ done
 # A source that answers ARP per interface ships its sysctl drop-in, and the
 # package keeps local edits to it. The fixture above, like an older source,
 # does not ship one, and the loop checked it stays out of backup.
-printf 'net.ipv4.conf.all.arp_ignore=1\n' > "$fixture/etc/sysctl.d/90-nomarchy-arp.conf"
-for recipe in nomarchy-settings; do
+printf 'net.ipv4.conf.all.arp_ignore=1\n' > "$fixture/etc/sysctl.d/90-dolerite-arp.conf"
+for recipe in dolerite-settings; do
   for target_arch in aarch64 x86_64; do
     (
-      export CARCH=$target_arch NOMARCHY_SRC=$fixture
+      export CARCH=$target_arch DOLERITE_SRC=$fixture
       export srcdir=$scratch/src pkgdir=$scratch/arp-$recipe-$target_arch
       backup=()
       # shellcheck disable=SC1090 # Exercise each recipe's actual package function.
       source "$BUILD_ROOT/pkgbuilds/$recipe/PKGBUILD"
       package
-      cmp "$fixture/etc/sysctl.d/90-nomarchy-arp.conf" "$pkgdir/etc/sysctl.d/90-nomarchy-arp.conf"
-      printf '%s\n' "${backup[@]}" | grep -Fxq etc/sysctl.d/90-nomarchy-arp.conf
+      cmp "$fixture/etc/sysctl.d/90-dolerite-arp.conf" "$pkgdir/etc/sysctl.d/90-dolerite-arp.conf"
+      printf '%s\n' "${backup[@]}" | grep -Fxq etc/sysctl.d/90-dolerite-arp.conf
       echo "PASS: $recipe $CARCH ships the ARP sysctl drop-in and backs it up"
     )
   done
 done
-rm "$fixture/etc/sysctl.d/90-nomarchy-arp.conf"
+rm "$fixture/etc/sysctl.d/90-dolerite-arp.conf"
 
 # The aarch64 packages also reach Apple Silicon Macs, whose initramfs needs the
 # asahi hook. Source mkinitcpio.conf and the drop-ins in mkinitcpio's order and
@@ -109,8 +109,8 @@ rm "$fixture/etc/sysctl.d/90-nomarchy-arp.conf"
 package_aarch64() {
   local recipe=$1 source_tree=$2 out=$3
   (
-    # package() builds from $srcdir/nomarchy.
-    export CARCH=aarch64 NOMARCHY_SRC=$source_tree srcdir=${source_tree%/nomarchy} pkgdir=$out
+    # package() builds from $srcdir/dolerite.
+    export CARCH=aarch64 DOLERITE_SRC=$source_tree srcdir=${source_tree%/dolerite} pkgdir=$out
     backup=()
     # shellcheck disable=SC1090 # Exercise the recipe's actual package function.
     source "$BUILD_ROOT/pkgbuilds/$recipe/PKGBUILD"
@@ -119,11 +119,11 @@ package_aarch64() {
   )
 }
 
-# omacom/omarchy#13362 asks nomarchy-hw-platform which machine it is on.
+# omacom/omarchy#13362 asks dolerite-hw-platform which machine it is on.
 for platform in apple-silicon qualcomm generic-aarch64; do
   mkdir -p "$scratch/detector-$platform"
-  printf '#!/bin/sh\necho %s\n' "$platform" > "$scratch/detector-$platform/nomarchy-hw-platform"
-  chmod +x "$scratch/detector-$platform/nomarchy-hw-platform"
+  printf '#!/bin/sh\necho %s\n' "$platform" > "$scratch/detector-$platform/dolerite-hw-platform"
+  chmod +x "$scratch/detector-$platform/dolerite-hw-platform"
 done
 
 # effective_hooks ROOT [PLATFORM]
@@ -163,58 +163,58 @@ arch_default='base udev autodetect microcode modconf kms keyboard keymap console
 snapdragon='base systemd autodetect microcode modconf kms keyboard sd-vconsole block filesystems fsck'
 legacy_mac='base udev autodetect modconf kms keyboard keymap consolefont block asahi encrypt filesystems fsck'
 
-# Macs must come out exactly as they would without nomarchy-settings' drop-ins.
+# Macs must come out exactly as they would without dolerite-settings' drop-ins.
 check_macs() {
   local layout=$1 packaged=$2
   expect "$layout" "a legacy GRUB Mac" \
     "$(effective_hooks "$(machine legacy "$legacy_mac" "$packaged")")" "$legacy_mac"
 }
 
-layout="HOOKS in nomarchy_hooks.conf (v4.0.4)"
-packaged=$scratch/nomarchy-settings-aarch64/etc/mkinitcpio.conf.d
-expect "$layout" Snapdragon "$(effective_hooks "$(machine snapdragon "$snapdragon" "$packaged")")" "$nomarchy_hooks"
-expect "$layout" "the DGX Spark" "$(effective_hooks "$(machine spark "$arch_default" "$packaged")")" "$nomarchy_hooks"
+layout="HOOKS in dolerite_hooks.conf (v4.0.4)"
+packaged=$scratch/dolerite-settings-aarch64/etc/mkinitcpio.conf.d
+expect "$layout" Snapdragon "$(effective_hooks "$(machine snapdragon "$snapdragon" "$packaged")")" "$dolerite_hooks"
+expect "$layout" "the DGX Spark" "$(effective_hooks "$(machine spark "$arch_default" "$packaged")")" "$dolerite_hooks"
 check_macs "$layout" "$packaged"
-echo "PASS: $layout: Snapdragon and the Spark get Nomarchy's hooks; Macs keep theirs"
+echo "PASS: $layout: Snapdragon and the Spark get Dolerite's hooks; Macs keep theirs"
 
-# omacom/omarchy#13362 decides per platform in 00-nomarchy-hooks.conf; the
+# omacom/omarchy#13362 decides per platform in 00-dolerite-hooks.conf; the
 # package ships both of its files unchanged.
-split=$scratch/split/nomarchy
+split=$scratch/split/dolerite
 mkdir -p "$scratch/split"
 cp -a "$fixture" "$split"
-cp "$fixtures"/nomarchy-13362/*.conf "$split/etc/mkinitcpio.conf.d/"
-# Its 00-nomarchy-hooks.conf asks the runtime's own detector (nomarchy-hw-platform
+cp "$fixtures"/dolerite-13362/*.conf "$split/etc/mkinitcpio.conf.d/"
+# Its 00-dolerite-hooks.conf asks the runtime's own detector (dolerite-hw-platform
 # on PATH), so the package builds without a copy of it and ships none.
-for recipe in nomarchy-settings; do
+for recipe in dolerite-settings; do
   package_aarch64 "$recipe" "$split" "$scratch/split-$recipe" >/dev/null
-  for conf in 00-nomarchy-hooks.conf nomarchy_hooks.conf; do
-    cmp "$fixtures/nomarchy-13362/$conf" "$scratch/split-$recipe/etc/mkinitcpio.conf.d/$conf"
+  for conf in 00-dolerite-hooks.conf dolerite_hooks.conf; do
+    cmp "$fixtures/dolerite-13362/$conf" "$scratch/split-$recipe/etc/mkinitcpio.conf.d/$conf"
   done
-  grep -Fxq etc/mkinitcpio.conf.d/00-nomarchy-hooks.conf "$scratch/split-$recipe.backup"
-  [[ ! -e $scratch/split-$recipe/usr/share/libalpm/scripts/nomarchy-hw-platform ]]
+  grep -Fxq etc/mkinitcpio.conf.d/00-dolerite-hooks.conf "$scratch/split-$recipe.backup"
+  [[ ! -e $scratch/split-$recipe/usr/share/libalpm/scripts/dolerite-hw-platform ]]
 done
-layout="omacom/omarchy#13362 (00-nomarchy-hooks.conf)"
-packaged=$scratch/split-nomarchy-settings/etc/mkinitcpio.conf.d
+layout="omacom/omarchy#13362 (00-dolerite-hooks.conf)"
+packaged=$scratch/split-dolerite-settings/etc/mkinitcpio.conf.d
 for platform in "" qualcomm generic-aarch64; do
   expect "$layout" "Snapdragon (${platform:-no detector})" \
-    "$(effective_hooks "$(machine snapdragon "$snapdragon" "$packaged")" "$platform")" "$nomarchy_hooks"
+    "$(effective_hooks "$(machine snapdragon "$snapdragon" "$packaged")" "$platform")" "$dolerite_hooks"
   expect "$layout" "the DGX Spark (${platform:-no detector})" \
-    "$(effective_hooks "$(machine spark "$arch_default" "$packaged")" "$platform")" "$nomarchy_hooks"
+    "$(effective_hooks "$(machine spark "$arch_default" "$packaged")" "$platform")" "$dolerite_hooks"
 done
 expect "$layout" "a legacy GRUB Mac" \
   "$(effective_hooks "$(machine legacy "$legacy_mac" "$packaged")" apple-silicon)" "$legacy_mac"
-echo "PASS: $layout: shipped unchanged and backed up; Snapdragon and the Spark get Nomarchy's hooks; Macs keep theirs"
+echo "PASS: $layout: shipped unchanged and backed up; Snapdragon and the Spark get Dolerite's hooks; Macs keep theirs"
 
 # Sources the recipe cannot make safe for Macs stop the aarch64 build, each
 # with its own reason.
 refuse() {
-  local what=$1 reason=$2 conf=$3 body=$4 bad=$scratch/bad/nomarchy
+  local what=$1 reason=$2 conf=$3 body=$4 bad=$scratch/bad/dolerite
   rm -rf "$scratch/bad" "$scratch/bad-package"
   mkdir -p "$scratch/bad"
   cp -a "$fixture" "$bad"
-  rm -f "$bad"/etc/mkinitcpio.conf.d/{00-nomarchy-hooks,nomarchy_hooks}.conf
+  rm -f "$bad"/etc/mkinitcpio.conf.d/{00-dolerite-hooks,dolerite_hooks}.conf
   [[ -z $conf ]] || printf '%s\n' "$body" > "$bad/etc/mkinitcpio.conf.d/$conf"
-  if package_aarch64 nomarchy-settings "$bad" "$scratch/bad-package" 2>"$scratch/bad.err"; then
+  if package_aarch64 dolerite-settings "$bad" "$scratch/bad-package" 2>"$scratch/bad.err"; then
     echo "FAIL: the aarch64 package builds with $what" >&2
     exit 1
   fi
@@ -225,10 +225,10 @@ refuse() {
 unsafe="must keep a Mac's asahi line"
 unguardable="cannot guard this HOOKS= line"
 refuse "no hooks file" "$unsafe" "" ""
-refuse "a hooks file that sets no HOOKS" "$unsafe" nomarchy_hooks.conf 'FILES+=(/etc/vconsole.conf)'
-refuse "a HOOKS line with a trailing comment" "$unguardable" nomarchy_hooks.conf "HOOKS=($nomarchy_hooks) # local"
-refuse "a HOOKS line split over lines" "$unguardable" nomarchy_hooks.conf "HOOKS=(base udev"$'\n'"  block encrypt filesystems)"
-refuse "an indented HOOKS that ignores asahi" "$unsafe" 00-nomarchy-hooks.conf "if true; then"$'\n'"  HOOKS=($nomarchy_hooks)"$'\n'"fi"
+refuse "a hooks file that sets no HOOKS" "$unsafe" dolerite_hooks.conf 'FILES+=(/etc/vconsole.conf)'
+refuse "a HOOKS line with a trailing comment" "$unguardable" dolerite_hooks.conf "HOOKS=($dolerite_hooks) # local"
+refuse "a HOOKS line split over lines" "$unguardable" dolerite_hooks.conf "HOOKS=(base udev"$'\n'"  block encrypt filesystems)"
+refuse "an indented HOOKS that ignores asahi" "$unsafe" 00-dolerite-hooks.conf "if true; then"$'\n'"  HOOKS=($dolerite_hooks)"$'\n'"fi"
 
 # Upgrades: pacman replaces an unmodified hooks file, keeps a modified one and
 # leaves the guarded version as .pacnew, and installs it where it was absent.
@@ -239,22 +239,22 @@ if ((EUID != 0)) || ! command -v pacman >/dev/null; then
   exit 0
 fi
 
-unguarded=$fixture/etc/mkinitcpio.conf.d/nomarchy_hooks.conf
-guarded=$scratch/nomarchy-settings-aarch64/etc/mkinitcpio.conf.d/nomarchy_hooks.conf
+unguarded=$fixture/etc/mkinitcpio.conf.d/dolerite_hooks.conf
+guarded=$scratch/dolerite-settings-aarch64/etc/mkinitcpio.conf.d/dolerite_hooks.conf
 printf '[options]\nArchitecture = auto\nSigLevel = Never\nLocalFileSigLevel = Never\n' > "$scratch/pacman.conf"
 
 make_pkg() {
   local ver=$1 hooks=${2:-} dir=$scratch/pkg-$1
   mkdir -p "$dir/etc/mkinitcpio.conf.d"
-  [[ -z $hooks ]] || cp "$hooks" "$dir/etc/mkinitcpio.conf.d/nomarchy_hooks.conf"
+  [[ -z $hooks ]] || cp "$hooks" "$dir/etc/mkinitcpio.conf.d/dolerite_hooks.conf"
   cat > "$dir/.PKGINFO" <<EOF
-pkgname = nomarchy-settings-upgrade-test
-pkgbase = nomarchy-settings-upgrade-test
+pkgname = dolerite-settings-upgrade-test
+pkgbase = dolerite-settings-upgrade-test
 pkgver = $ver
-pkgdesc = nomarchy-settings upgrade test
+pkgdesc = dolerite-settings upgrade test
 arch = any
 size = 1
-backup = etc/mkinitcpio.conf.d/nomarchy_hooks.conf
+backup = etc/mkinitcpio.conf.d/dolerite_hooks.conf
 EOF
   (cd "$dir" && bsdtar -cf "$scratch/upgrade-test-$ver-any.pkg.tar" .PKGINFO etc)
   printf '%s\n' "$scratch/upgrade-test-$ver-any.pkg.tar"
@@ -271,7 +271,7 @@ pacman_in() {
 stripped=$(make_pkg 1-1)
 old=$(make_pkg 2-1 "$unguarded")
 new=$(make_pkg 3-1 "$guarded")
-installed=etc/mkinitcpio.conf.d/nomarchy_hooks.conf
+installed=etc/mkinitcpio.conf.d/dolerite_hooks.conf
 
 pacman_in "$scratch/unchanged" -U "$old"
 pacman_in "$scratch/unchanged" -U "$new"
@@ -298,7 +298,7 @@ cmp "$guarded" "$scratch/restored/$installed.pacnew"
 # Source what the upgrades installed.
 for upgrade in unchanged absent; do
   etc=$scratch/$upgrade/etc/mkinitcpio.conf.d
-  expect "$upgrade upgrade" Snapdragon "$(effective_hooks "$(machine "$upgrade-snapdragon" "$snapdragon" "$etc")")" "$nomarchy_hooks"
+  expect "$upgrade upgrade" Snapdragon "$(effective_hooks "$(machine "$upgrade-snapdragon" "$snapdragon" "$etc")")" "$dolerite_hooks"
   check_macs "$upgrade upgrade" "$etc"
 done
 echo "PASS: pacman upgrades install the guarded hooks file and keep local changes"

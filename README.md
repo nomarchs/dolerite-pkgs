@@ -1,19 +1,19 @@
-# Nomarchy Package Repository
+# Dolerite Package Repository
 
-Recipes and tooling for the packages Nomarchy ships in its `[nomarchy]`
+Recipes and tooling for the packages Dolerite ships in its `[dolerite]`
 pacman repository:
 
 ```
-https://pkgs1.nomarchy.dev/nomarchy/x86_64/
-https://pkgs2.nomarchy.dev/nomarchy/x86_64/   (mirror of pkgs1)
+https://pkgs1.dolerite.dev/dolerite/x86_64/
+https://pkgs2.dolerite.dev/dolerite/x86_64/   (mirror of pkgs1)
 ```
 
-- **One repository, no channels.** Every package is published to `[nomarchy]`
+- **One repository, no channels.** Every package is published to `[dolerite]`
   and nowhere else.
 - **Architectures:** `x86_64` only. Recipes shared with upstream Omarchy keep
   their `aarch64` entries to stay close to upstream; nothing builds them.
 - **Recipes:** one directory per package in `pkgbuilds/<package>/`, with a
-  `PKGBUILD` and `.nomarchy/package.json`.
+  `PKGBUILD` and `.dolerite/package.json`.
 - **Origin:** a fork of Omarchy's `omarchy-pkgs`; see [UPSTREAM.md](UPSTREAM.md).
 
 ## Contribute a package
@@ -52,11 +52,11 @@ Questions and problems: open an issue on this repository.
      pacman installs the numeric owners a package records, so every file
      must be owned by root. The build fails on any other owner, or on a
      group other than root, tty, ftp or games.
-   - Don't use a name Arch already ships: Nomarchy lists Arch's repositories
-     above `[nomarchy]`, so such a package is never installed.
+   - Don't use a name Arch already ships: Dolerite lists Arch's repositories
+     above `[dolerite]`, so such a package is never installed.
      `bin/check-shadowed my-package` checks it.
 4. Declare where new releases come from in
-   `pkgbuilds/my-package/.nomarchy/package.json`, so updates can be picked up
+   `pkgbuilds/my-package/.dolerite/package.json`, so updates can be picked up
    with `bin/sync-upstream`. See [docs/upstream-sources.md](docs/upstream-sources.md).
 
    ```json
@@ -134,22 +134,22 @@ published must be what the recipes on `main` say.
    One run builds the named packages in dependency order, each in a fresh
    container; packages built in the same run resolve as each other's
    dependencies, everything else comes from Arch. A run starts by emptying
-   `build-output/edge/x86_64/`; with `NOMARCHY_KEEP_BUILD_WORKSPACE=1` it keeps
+   `build-output/edge/x86_64/`; with `DOLERITE_KEEP_BUILD_WORKSPACE=1` it keeps
    what an earlier run left there, so a series of runs collects its packages
    in one place and later runs can depend on earlier ones. (`edge` in the path
    is a leftover of upstream's builder layout; it has no meaning here.)
-2. **Pin the runtime pair**, when `nomarchy` and `nomarchy-settings` should
-   move to a newer commit of [nomarchs/nomarchy](https://github.com/nomarchs/nomarchy),
-   then build both together (see [Pin nomarchy and nomarchy-settings](#pin-nomarchy-and-nomarchy-settings)):
+2. **Pin the runtime pair**, when `dolerite` and `dolerite-settings` should
+   move to a newer commit of [nomarchs/dolerite](https://github.com/nomarchs/dolerite),
+   then build both together (see [Pin dolerite and dolerite-settings](#pin-dolerite-and-dolerite-settings)):
 
    ```bash
-   bin/nomarchy-pkgs pin --pr                       # main's tip, as a PR
-   bin/build --package nomarchy nomarchy-settings
+   bin/dolerite-pkgs pin --pr                       # main's tip, as a PR
+   bin/build --package dolerite dolerite-settings
    ```
 
 3. **Publish** on nomarchs1: copy the built `*.pkg.tar.zst` files there and
-   run `nomarchy-publish`. It signs each package with the Nomarchy key, adds
-   it to the `nomarchy` database with `repo-add -s`, and syncs the result to
+   run `dolerite-publish`. It signs each package with the Dolerite key, adds
+   it to the `dolerite` database with `repo-add -s`, and syncs the result to
    the second mirror. The server side is documented in the private hosting
    repository `nomarchs/hosting`, in `nomarchs1/veroeffentlichen.md`.
 4. **Check** that the version is live (see
@@ -162,29 +162,29 @@ Rules:
 
 - **Never reuse a published filename for different bytes.** Clients and
   mirrors keep the file they have. Bump `pkgrel` instead.
-- **Publish `nomarchy` and `nomarchy-settings` together.** `nomarchy` depends on
-  the exact `nomarchy-settings` version built from the same commit.
+- **Publish `dolerite` and `dolerite-settings` together.** `dolerite` depends on
+  the exact `dolerite-settings` version built from the same commit.
 - **Check after publishing.** Confirm the package and version are in the
   database on both mirrors.
 
 ## Maintainer tasks
 
-### Pin nomarchy and nomarchy-settings
+### Pin dolerite and dolerite-settings
 
-`nomarchy` and `nomarchy-settings` build the same commit of
-[nomarchs/nomarchy](https://github.com/nomarchs/nomarchy) and always carry
+`dolerite` and `dolerite-settings` build the same commit of
+[nomarchs/dolerite](https://github.com/nomarchs/dolerite) and always carry
 identical `_tag`, `_commit`, `pkgver`, `pkgrel` and `sha256sums`.
-`bin/nomarchy-pkgs pin` rewrites both:
+`bin/dolerite-pkgs pin` rewrites both:
 
 ```bash
-bin/nomarchy-pkgs pin --dry-run              # main's tip: show the diff, write nothing
-bin/nomarchy-pkgs pin <commit|branch|tag>    # Rewrite both PKGBUILDs in the working tree
-bin/nomarchy-pkgs pin <ref> --commit         # ... and commit them
-bin/nomarchy-pkgs pin <ref> --pr             # ... push a branch (runtime-<short> when on main) and open a PR
-bin/nomarchy-pkgs pin --rebuild              # Same commit again: bump pkgrel
+bin/dolerite-pkgs pin --dry-run              # main's tip: show the diff, write nothing
+bin/dolerite-pkgs pin <commit|branch|tag>    # Rewrite both PKGBUILDs in the working tree
+bin/dolerite-pkgs pin <ref> --commit         # ... and commit them
+bin/dolerite-pkgs pin <ref> --pr             # ... push a branch (runtime-<short> when on main) and open a PR
+bin/dolerite-pkgs pin --rebuild              # Same commit again: bump pkgrel
 ```
 
-The version comes from the release tags `v*` of nomarchs/nomarchy: `tag` is
+The version comes from the release tags `v*` of nomarchs/dolerite: `tag` is
 `git describe --tags --abbrev=0 --match 'v*' <commit>`, `N` is
 `git rev-list --count <tag>..<commit>` and `short` the first seven characters
 of the commit. On a tag the version is the tag without its `v` (`0.1.0rc2`) and
@@ -207,7 +207,7 @@ what each mirror serves. A database lists every package as
 (cd pkgbuilds/<recipe> && makepkg --printsrcinfo | grep -E '^\s*(epoch|pkgver|pkgrel) =')
 
 for mirror in pkgs1 pkgs2; do
-  db=$(curl -fsSL "https://$mirror.nomarchy.dev/nomarchy/x86_64/nomarchy.db" | bsdtar -tf - 2>/dev/null)
+  db=$(curl -fsSL "https://$mirror.dolerite.dev/dolerite/x86_64/dolerite.db" | bsdtar -tf - 2>/dev/null)
   if [[ -z $db ]]; then found="COULD NOT READ THE DATABASE"
   else found=$(awk -F/ -v p="<package>" '{n=$1; sub(/-[^-]+-[^-]+$/, "", n)} n==p && $2=="" {print $1}' <<<"$db"); fi
   printf '%-6s %s\n' "$mirror" "${found:-not published}"
@@ -218,7 +218,7 @@ done
 the recipe directory. List the whole repository:
 
 ```bash
-curl -fsSL https://pkgs1.nomarchy.dev/nomarchy/x86_64/nomarchy.db | bsdtar -tf - | grep '/$'
+curl -fsSL https://pkgs1.dolerite.dev/dolerite/x86_64/dolerite.db | bsdtar -tf - | grep '/$'
 ```
 
 ### Retire a package
@@ -237,7 +237,7 @@ bin/sync-rebuilds                        # Bump pkgrel where a rebuild_on depend
 ```
 
 `bin/sync-rebuilds` checks each bump against the version published in
-`[nomarchy]`. Details: [docs/upstream-sources.md](docs/upstream-sources.md),
+`[dolerite]`. Details: [docs/upstream-sources.md](docs/upstream-sources.md),
 [docs/rebuild-triggers.md](docs/rebuild-triggers.md).
 
 ### Tests
@@ -246,12 +246,12 @@ Each file in `tests/` runs on its own (`bash tests/<name>.sh`,
 `python3 tests/<name>.py`, `node --test tests/<name>.cjs`). Some need an Arch
 host (makepkg, repo-add, pacman); `tests/build-isolation.sh` needs Docker or
 Podman and the builder image. The tools carry their own self-tests:
-`bin/nomarchy-pkgs self-test`, `bin/sync-rebuilds --self-test` and
+`bin/dolerite-pkgs self-test`, `bin/sync-rebuilds --self-test` and
 `bin/sync-upstream self-test`.
 
 ## Package metadata
 
-`pkgbuilds/<package>/.nomarchy/package.json`:
+`pkgbuilds/<package>/.dolerite/package.json`:
 
 ```json
 { "source": "local" }
@@ -261,11 +261,11 @@ Podman and the builder image. The tools carry their own self-tests:
 | Field | Meaning |
 |---|---|
 | `source` | Always `local`. |
-| `upstream` | Where releases come from. Mutually exclusive with a `.nomarchy/upstream.sh` hook. |
+| `upstream` | Where releases come from. Mutually exclusive with a `.dolerite/upstream.sh` hook. |
 | `min_release_age` | Hold a new upstream release back this long (`"24h"`, `"2d"`). A release whose age cannot be proven fails the sync. |
 | `auto_merge` | `true` puts the package in `bin/sync-upstream`'s `auto-merge` lane (`--lane`), meant for an hourly sync. Needs an upstream declaration. |
 | `release_ring` | `fast` is upstream's channel setting. With one repository it changes nothing about publishing; it is kept so shared recipes stay close to upstream, and it still cannot be combined with `rebuild_on`. |
-| `pinned` | Version is set by `bin/nomarchy-pkgs pin`. Used by `nomarchy` and `nomarchy-settings`. |
+| `pinned` | Version is set by `bin/dolerite-pkgs pin`. Used by `dolerite` and `dolerite-settings`. |
 | `rebuild_on` | Packages whose version change forces a rebuild of this one. |
 | `rebuilt_against` | Written by `bin/sync-rebuilds`. Don't edit. |
 | `skip_build` | Leaves the package out of an unscoped `bin/build`; `--package` still builds it. |
@@ -275,14 +275,14 @@ Podman and the builder image. The tools carry their own self-tests:
 ## Layout
 
 ```
-pkgbuilds/<package>/           Recipe: PKGBUILD and .nomarchy/package.json
+pkgbuilds/<package>/           Recipe: PKGBUILD and .dolerite/package.json
 bin/                           Build, pin and sync tooling
 build/                         Builder image and the in-container build script
 helpers/                       Shell and Python shared by bin/
 release/shadowed-packages.txt  Names shared with Arch, each with its reason
 tests/                         Tests
 docs/                          Reference
-ci/                            Upstream's x86_64 builder pool; not used by Nomarchy yet
+ci/                            Upstream's x86_64 builder pool; not used by Dolerite yet
 ```
 
 ## More

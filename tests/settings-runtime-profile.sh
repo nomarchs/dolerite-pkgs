@@ -1,5 +1,5 @@
 #!/bin/bash
-# Run the nomarchy-settings recipe's package() against
+# Run the dolerite-settings recipe's package() against
 # synthetic source trees: an older source keeps today's per-architecture
 # package, and a source that selects its platform profile at runtime ships the
 # same files, backup and optdepends on aarch64 as on x86_64.
@@ -17,60 +17,60 @@ fail() {
 
 files=(
   applications/example.desktop
-  bin/nomarchy-debug
-  bin/nomarchy-debug-idle
-  bin/nomarchy-hw-platform
-  bin/nomarchy-security-functions
-  bin/nomarchy-sudo-passwordless
+  bin/dolerite-debug
+  bin/dolerite-debug-idle
+  bin/dolerite-hw-platform
+  bin/dolerite-security-functions
+  bin/dolerite-sudo-passwordless
   config/autostart/limine-snapper-notify.desktop
   config/hypr/hyprland.lua
   default/applications/mimeapps.list
   default/bashrc
-  default/environment.d/10-nomarchy-fcitx.conf
-  default/fontconfig/conf.avail/50-nomarchy.conf
-  default/fonts/nomarchy/nomarchy.ttf
-  default/libalpm/hooks/05-nomarchy-passwordless-revoke.hook
+  default/environment.d/10-dolerite-fcitx.conf
+  default/fontconfig/conf.avail/50-dolerite.conf
+  default/fonts/dolerite/dolerite.ttf
+  default/libalpm/hooks/05-dolerite-passwordless-revoke.hook
   default/hypr/toggles/flags.lua
-  default/libalpm/hooks/00-nomarchy-platform-guard.hook
-  default/libalpm/scripts/nomarchy-platform-guard
+  default/libalpm/hooks/00-dolerite-platform-guard.hook
+  default/libalpm/scripts/dolerite-platform-guard
   default/limine/default.conf
   default/limine/limine.conf
   default/nautilus-python/extensions/localsend.py
   default/nautilus-python/extensions/transcode.py
-  default/plymouth/nomarchy.plymouth
+  default/plymouth/dolerite.plymouth
   default/sddm/hyprland.lua
-  default/sddm/nomarchy/Main.qml
+  default/sddm/dolerite/Main.qml
   default/snapper/root
   default/systemd/system-sleep/unmount-fuse
-  default/systemd/system/plocate-updatedb.service.d/10-nomarchy.conf
+  default/systemd/system/plocate-updatedb.service.d/10-dolerite.conf
   default/systemd/user/app.slice.d/10-oomd.conf
   default/systemd/user/bt-agent.service
-  default/systemd/user/nomarchy-crash-watch.service
-  default/systemd/user/nomarchy-fcitx5.service
-  default/systemd/user/nomarchy-migrate-notify.service
-  default/systemd/user/nomarchy-recover-internal-monitor.service
-  default/systemd/user/nomarchy-sleep-lock.service
-  default/systemd/user/nomarchy-tailscale-receive.service
-  default/systemd/zram-generator.conf.d/90-nomarchy.conf
+  default/systemd/user/dolerite-crash-watch.service
+  default/systemd/user/dolerite-fcitx5.service
+  default/systemd/user/dolerite-migrate-notify.service
+  default/systemd/user/dolerite-recover-internal-monitor.service
+  default/systemd/user/dolerite-sleep-lock.service
+  default/systemd/user/dolerite-tailscale-receive.service
+  default/systemd/zram-generator.conf.d/90-dolerite.conf
   default/tensaku/state.toml
-  default/uwsm/env.d/10-nomarchy
-  default/wayland-sessions/nomarchy.desktop
+  default/uwsm/env.d/10-dolerite
+  default/wayland-sessions/dolerite.desktop
   default/xdg-terminal-exec/hyprland-xdg-terminals.list
   etc/cups/cups-browsed.conf
   etc/cups/cups-files.conf
   etc/fastfetch/config.jsonc
-  etc/limine-entry-tool.d/nomarchy-defaults.conf
-  etc/limine-entry-tool.d/nomarchy-uki.conf
-  etc/mkinitcpio.conf.d/nomarchy_hooks.conf
+  etc/limine-entry-tool.d/dolerite-defaults.conf
+  etc/limine-entry-tool.d/dolerite-uki.conf
+  etc/mkinitcpio.conf.d/dolerite_hooks.conf
   etc/mkinitcpio.conf.d/thunderbolt_module.conf
-  etc/modprobe.d/nomarchy-usb-autosuspend.conf
+  etc/modprobe.d/dolerite-usb-autosuspend.conf
   etc/nsswitch.conf
   etc/plymouth/plymouthd.conf
   etc/security/faillock.conf
-  etc/sysctl.d/99-nomarchy-sysctl.conf
-  etc/systemd/oomd.conf.d/10-nomarchy.conf
+  etc/sysctl.d/99-dolerite-sysctl.conf
+  etc/systemd/oomd.conf.d/10-dolerite.conf
   etc/systemd/zram-generator.conf
-  etc/tmpfiles.d/nomarchy-zswap.conf
+  etc/tmpfiles.d/dolerite-zswap.conf
   icon.png
   icon.txt
   logo.svg
@@ -80,29 +80,29 @@ files=(
 # drop-ins ship on both (omacom/omarchy-pkgs#380).
 legacy_aarch64_absent=(
   etc/mkinitcpio.conf.d/thunderbolt_module.conf
-  etc/modprobe.d/nomarchy-usb-autosuspend.conf
-  etc/systemd/oomd.conf.d/10-nomarchy.conf
+  etc/modprobe.d/dolerite-usb-autosuspend.conf
+  etc/systemd/oomd.conf.d/10-dolerite.conf
   etc/systemd/zram-generator.conf
-  etc/tmpfiles.d/nomarchy-zswap.conf
+  etc/tmpfiles.d/dolerite-zswap.conf
   usr/lib/systemd/user/app.slice.d/10-oomd.conf
-  usr/lib/systemd/zram-generator.conf.d/90-nomarchy.conf
+  usr/lib/systemd/zram-generator.conf.d/90-dolerite.conf
 )
 x86_backup=(
   etc/mkinitcpio.conf.d/thunderbolt_module.conf
-  etc/modprobe.d/nomarchy-usb-autosuspend.conf
-  etc/systemd/oomd.conf.d/10-nomarchy.conf
+  etc/modprobe.d/dolerite-usb-autosuspend.conf
+  etc/systemd/oomd.conf.d/10-dolerite.conf
   etc/systemd/zram-generator.conf
 )
-keyboard_unit=default/systemd/user/nomarchy-brightness-keyboard-auto.service
+keyboard_unit=default/systemd/user/dolerite-brightness-keyboard-auto.service
 nvpcr_dropins=(
-  default/systemd/system/systemd-tpm2-setup-early.service.d/10-nomarchy-nvpcr.conf
-  default/systemd/system/systemd-pcrproduct.service.d/10-nomarchy-nvpcr.conf
-  default/systemd/system/systemd-pcrlogin@.service.d/10-nomarchy-nvpcr.conf
+  default/systemd/system/systemd-tpm2-setup-early.service.d/10-dolerite-nvpcr.conf
+  default/systemd/system/systemd-pcrproduct.service.d/10-dolerite-nvpcr.conf
+  default/systemd/system/systemd-pcrlogin@.service.d/10-dolerite-nvpcr.conf
 )
 platform_guard=(
-  usr/share/libalpm/hooks/00-nomarchy-platform-guard.hook
-  usr/share/libalpm/scripts/nomarchy-hw-platform
-  usr/share/libalpm/scripts/nomarchy-platform-guard
+  usr/share/libalpm/hooks/00-dolerite-platform-guard.hook
+  usr/share/libalpm/scripts/dolerite-hw-platform
+  usr/share/libalpm/scripts/dolerite-platform-guard
 )
 
 # $1: source tree. Extra arguments are files to add to it.
@@ -118,15 +118,15 @@ make_source() {
 # Runs package() as makepkg would for one architecture (arch-specific arrays
 # merged first) and records the package tree and its metadata. $1: recipe,
 # $2: source tree, $3: CARCH, $4: output name, $5: "checkout" to build through
-# NOMARCHY_SRC, "pinned" for the git source.
+# DOLERITE_SRC, "pinned" for the git source.
 package_as() {
   local recipe=$1 tree=$2 carch=$3 name=$4 mode=$5
   (
-    unset NOMARCHY_SRC
-    [[ $mode == "pinned" ]] || export NOMARCHY_SRC=$tree
+    unset DOLERITE_SRC
+    [[ $mode == "pinned" ]] || export DOLERITE_SRC=$tree
     export CARCH=$carch srcdir=$scratch/$name-src pkgdir=$scratch/$name
     mkdir -p "$srcdir" "$pkgdir"
-    ln -sfn "$tree" "$srcdir/nomarchy"
+    ln -sfn "$tree" "$srcdir/dolerite"
     backup=()
     # shellcheck disable=SC1090 # Exercise the recipe's own package function.
     source "$BUILD_ROOT/pkgbuilds/$recipe/PKGBUILD"
@@ -145,11 +145,11 @@ in_list() {
 
 fixtures=$BUILD_ROOT/tests/fixtures/settings-boot
 make_source "$scratch/legacy"
-cp "$fixtures/nomarchy_hooks-v4.0.4.conf" "$scratch/legacy/etc/mkinitcpio.conf.d/nomarchy_hooks.conf"
+cp "$fixtures/dolerite_hooks-v4.0.4.conf" "$scratch/legacy/etc/mkinitcpio.conf.d/dolerite_hooks.conf"
 make_source "$scratch/profile" default/settings-runtime-profile "$keyboard_unit" "${nvpcr_dropins[@]}"
-cp "$fixtures"/nomarchy-13362/*.conf "$scratch/profile/etc/mkinitcpio.conf.d/"
+cp "$fixtures"/dolerite-13362/*.conf "$scratch/profile/etc/mkinitcpio.conf.d/"
 
-for recipe in nomarchy-settings; do
+for recipe in dolerite-settings; do
   rm -rf "${scratch:?}"/legacy-* "${scratch:?}"/profile-*
   # An older source keeps the per-architecture package it has always had.
   package_as "$recipe" "$scratch/legacy" x86_64 legacy-x86_64 pinned
@@ -161,24 +161,24 @@ for recipe in nomarchy-settings; do
   missing=$(comm -23 "$scratch/legacy-x86_64.files" "$scratch/legacy-aarch64.files")
   [[ $missing == "$(printf '%s\n' "${legacy_aarch64_absent[@]}" | sort)" ]] ||
     fail "older source's aarch64 package differs from x86_64 only by the boot and memory drop-ins" "$missing"
-  grep -Fxq 'if [[ " ${HOOKS[*]:-} " != *" asahi "* ]]; then' "$scratch/legacy-aarch64/etc/mkinitcpio.conf.d/nomarchy_hooks.conf" ||
+  grep -Fxq 'if [[ " ${HOOKS[*]:-} " != *" asahi "* ]]; then' "$scratch/legacy-aarch64/etc/mkinitcpio.conf.d/dolerite_hooks.conf" ||
     fail "older source's aarch64 HOOKS line applies only without asahi"
-  cmp -s "$scratch/legacy/etc/mkinitcpio.conf.d/nomarchy_hooks.conf" "$scratch/legacy-x86_64/etc/mkinitcpio.conf.d/nomarchy_hooks.conf" ||
+  cmp -s "$scratch/legacy/etc/mkinitcpio.conf.d/dolerite_hooks.conf" "$scratch/legacy-x86_64/etc/mkinitcpio.conf.d/dolerite_hooks.conf" ||
     fail 'x86_64 ships the source HOOKS line as it is'
-  cmp -s "$scratch/legacy/etc/sysctl.d/99-nomarchy-sysctl.conf" "$scratch/legacy-x86_64/etc/sysctl.d/99-nomarchy-sysctl.conf" ||
+  cmp -s "$scratch/legacy/etc/sysctl.d/99-dolerite-sysctl.conf" "$scratch/legacy-x86_64/etc/sysctl.d/99-dolerite-sysctl.conf" ||
     fail 'x86_64 ships the source sysctl file'
-  [[ $(grep -v '^#' "$scratch/legacy-aarch64/etc/sysctl.d/99-nomarchy-sysctl.conf") == net.ipv4.tcp_mtu_probing=1 ]] ||
+  [[ $(grep -v '^#' "$scratch/legacy-aarch64/etc/sysctl.d/99-dolerite-sysctl.conf") == net.ipv4.tcp_mtu_probing=1 ]] ||
     fail 'older source keeps only the network tuning on aarch64'
   for path in "${x86_backup[@]}"; do
     in_list "$path" "$scratch/legacy-x86_64.backup" || fail "x86_64 backs up $path"
     ! in_list "$path" "$scratch/legacy-aarch64.backup" || fail "older source's aarch64 backup leaves out $path"
   done
-  for path in etc/mkinitcpio.conf.d/nomarchy_hooks.conf etc/limine-entry-tool.d/nomarchy-defaults.conf; do
+  for path in etc/mkinitcpio.conf.d/dolerite_hooks.conf etc/limine-entry-tool.d/dolerite-defaults.conf; do
     in_list "$path" "$scratch/legacy-aarch64.backup" || fail "older source's aarch64 package backs up $path"
   done
   grep -q '^limine:' "$scratch/legacy-x86_64.optdepends" || fail 'x86_64 suggests the boot stack its drop-ins are for'
   ! grep -q '^limine:' "$scratch/legacy-aarch64.optdepends" || fail "older source's aarch64 package suggests no boot stack"
-  ! in_list usr/lib/systemd/user/nomarchy-brightness-keyboard-auto.service "$scratch/legacy-x86_64.files" ||
+  ! in_list usr/lib/systemd/user/dolerite-brightness-keyboard-auto.service "$scratch/legacy-x86_64.files" ||
     fail 'a source without the keyboard unit ships none'
   ! grep -q 'nvpcr' "$scratch/legacy-x86_64.files" ||
     fail 'a source without the NvPCR drop-ins ships none'
@@ -208,20 +208,20 @@ for recipe in nomarchy-settings; do
     fail 'runtime-profile source backs up the same files on both architectures'
   cmp -s "$scratch/profile-x86_64.optdepends" "$scratch/profile-aarch64.optdepends" ||
     fail 'runtime-profile source has the same optdepends on both architectures'
-  in_list etc/mkinitcpio.conf.d/00-nomarchy-hooks.conf "$scratch/profile-x86_64.backup" ||
+  in_list etc/mkinitcpio.conf.d/00-dolerite-hooks.conf "$scratch/profile-x86_64.backup" ||
     fail 'the HOOKS baseline drop-in is backed up where the source has it'
-  in_list usr/lib/systemd/user/nomarchy-brightness-keyboard-auto.service "$scratch/profile-aarch64.files" ||
+  in_list usr/lib/systemd/user/dolerite-brightness-keyboard-auto.service "$scratch/profile-aarch64.files" ||
     fail 'the keyboard unit first-run enables ships when the source has it'
   for dropin in "${nvpcr_dropins[@]}"; do
     in_list "usr/lib/${dropin#default/}" "$scratch/profile-aarch64.files" ||
       fail 'the NvPCR drop-ins ship when the source has them'
   done
   comm -13 "$scratch/legacy-x86_64.files" "$scratch/profile-x86_64.files" >"$scratch/added"
-  for conf in 00-nomarchy-hooks.conf nomarchy_hooks.conf; do
-    cmp -s "$fixtures/nomarchy-13362/$conf" "$scratch/profile-aarch64/etc/mkinitcpio.conf.d/$conf" ||
+  for conf in 00-dolerite-hooks.conf dolerite_hooks.conf; do
+    cmp -s "$fixtures/dolerite-13362/$conf" "$scratch/profile-aarch64/etc/mkinitcpio.conf.d/$conf" ||
       fail "runtime-profile source ships its $conf as it is on aarch64"
   done
-  [[ $(cat "$scratch/added") == "$(printf '%s\n' usr/lib/systemd/user/nomarchy-brightness-keyboard-auto.service usr/share/nomarchy/default/settings-runtime-profile "usr/share/nomarchy/$keyboard_unit" etc/mkinitcpio.conf.d/00-nomarchy-hooks.conf "${nvpcr_dropins[@]/#default/usr/lib}" "${nvpcr_dropins[@]/#/usr/share/nomarchy/}" | sort)" ]] ||
+  [[ $(cat "$scratch/added") == "$(printf '%s\n' usr/lib/systemd/user/dolerite-brightness-keyboard-auto.service usr/share/dolerite/default/settings-runtime-profile "usr/share/dolerite/$keyboard_unit" etc/mkinitcpio.conf.d/00-dolerite-hooks.conf "${nvpcr_dropins[@]/#default/usr/lib}" "${nvpcr_dropins[@]/#/usr/share/dolerite/}" | sort)" ]] ||
     fail 'x86_64 gains only the new source files from a runtime-profile source' "$(cat "$scratch/added")"
   echo "PASS: $recipe: a runtime-profile source ships the full set on aarch64"
 done

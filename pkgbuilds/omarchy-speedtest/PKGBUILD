@@ -3,7 +3,7 @@
 pkgname=omarchy-speedtest
 pkgver=0.2.1
 pkgrel=1
-pkgdesc="Network speed test client for Nomarchy"
+pkgdesc="Network speed test client for Dolerite"
 arch=('x86_64' 'aarch64')
 url='https://github.com/omacom/omarchy-speedtest'
 license=('MIT')

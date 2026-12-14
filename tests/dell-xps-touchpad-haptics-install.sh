@@ -10,7 +10,7 @@ trap 'rm -rf "$TEST_ROOT"' EXIT
 source "$INSTALL_SCRIPT"
 
 home="$TEST_ROOT/home"
-config_dir="$home/.config/nomarchy"
+config_dir="$home/.config/dolerite"
 config_path="$config_dir/dell-haptic.conf"
 protected_file="$TEST_ROOT/protected"
 runuser_call="$TEST_ROOT/runuser-call"

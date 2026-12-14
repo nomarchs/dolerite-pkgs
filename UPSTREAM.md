@@ -1,6 +1,6 @@
 # Upstream
 
-Nomarchy packages started from a snapshot of the Omarchy package
+Dolerite packages started from a snapshot of the Omarchy package
 repository. The upstream history was not imported.
 
 | | |
@@ -16,8 +16,14 @@ There is no matching tag upstream. This is the commit that released the
 
 - Removed `.github/workflows/`, because the workflows publish to upstream's
   infrastructure.
-- Added the Nomarchy copyright line to [LICENSE](LICENSE). The upstream
+- Added the Dolerite copyright line to [LICENSE](LICENSE). The upstream
   copyright notice stays.
+
+## Earlier name
+
+Until 2026-12-14 the project was called Nomarchy: this repository was
+`nomarchs/nomarchy-pkgs` and the package repository `[nomarchy]` on
+`nomarchy.dev`. Releases up to `v0.1.0rc2` carry that name.
 
 Each `PKGBUILD` is covered by [LICENSE](LICENSE). The packaged software keeps
 its own license, as declared in `license=()` of each `PKGBUILD`.
