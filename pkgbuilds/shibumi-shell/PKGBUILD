@@ -2,12 +2,12 @@
 pkgname=shibumi-shell
 pkgver=0.2.0
 pkgrel=1
-pkgdesc="Transactional Shibumi desktop shell plugins for Nomarchy Quattro"
+pkgdesc="Transactional Shibumi desktop shell plugins for Dolerite Quattro"
 arch=('any')
 url="https://github.com/HANCORE-linux/Shibumi-Shell"
 license=('MIT')
 depends=(
-  'nomarchy'
+  'dolerite'
   'quickshell'
   'python'
   'python-dbus'

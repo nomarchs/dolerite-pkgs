@@ -1,4 +1,4 @@
-# Common printing functions for Nomarchy scripts
+# Common printing functions for Dolerite scripts
 
 # Colors
 RED='\033[0;31m'

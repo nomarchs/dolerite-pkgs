@@ -1,5 +1,5 @@
 #!/bin/bash
-# Nomarchy's pacman.conf lists [core], [extra] and [multilib] above this
+# Dolerite's pacman.conf lists [core], [extra] and [multilib] above this
 # repository, and pacman takes the first repository carrying a name without
 # comparing versions across the rest. So a package here under a name Arch also
 # ships is never installed, and one that is listed first somewhere (an older
@@ -225,7 +225,7 @@ failed=0
 
 if ((undeclared > 0)); then
   print_error "$undeclared shadowed name(s) are not in ${SHADOW_LIST#"$BUILD_ROOT/"}"
-  echo "Drop their recipes, or list them with the reason Nomarchy carries its own build."
+  echo "Drop their recipes, or list them with the reason Dolerite carries its own build."
   failed=1
 fi
 

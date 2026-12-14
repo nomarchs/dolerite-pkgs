@@ -1,7 +1,7 @@
 # Package names this repository publishes for x86_64 that Arch also ships,
 # one per line with the reason for carrying our own build.
 #
-# Nomarchy's pacman.conf lists [core], [extra] and [multilib] above this
+# Dolerite's pacman.conf lists [core], [extra] and [multilib] above this
 # repository, and pacman takes a name from the first repository that has it.
 # A recipe under a name Arch ships is therefore never installed: Arch's build
 # wins on every machine. bin/check-shadowed fails on a name Arch ships that

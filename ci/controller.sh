@@ -1,5 +1,5 @@
 #!/bin/bash
-# Droplet-per-job controller for the nomarchy-builder runner pool.
+# Droplet-per-job controller for the dolerite-builder runner pool.
 #
 # Run from a systemd timer every minute on a small always-on droplet. No
 # inbound endpoint: it polls GitHub for queued jobs wanting our label, creates
@@ -21,8 +21,8 @@ set -euo pipefail
 
 REPO=${REPO:?owner/name}
 : "${DIGITALOCEAN_TOKEN:?}" "${GITHUB_TOKEN:?}"
-LABEL=${LABEL:-nomarchy-builder}
-TAG=${TAG:-nomarchy-builder}
+LABEL=${LABEL:-dolerite-builder}
+TAG=${TAG:-dolerite-builder}
 # Sizes to try, in order, in any region DigitalOcean lists them in stock. A
 # size can sell out in a region for hours; the create is then refused with
 # 422 and the next region, then the next size, is tried. REGIONS only orders
@@ -47,7 +47,7 @@ SSH_KEYS_JSON=${SSH_KEYS_JSON:-[]}
 # ssh_key:read scope on DIGITALOCEAN_TOKEN; without it every create is
 # refused with 403.
 DO_SSH_KEYS=${DO_SSH_KEYS:-[]}
-LOCK=${LOCK:-/tmp/nomarchy-controller.lock}
+LOCK=${LOCK:-/tmp/dolerite-controller.lock}
 
 log() { echo "$(date '+%F %T') $*"; }
 
