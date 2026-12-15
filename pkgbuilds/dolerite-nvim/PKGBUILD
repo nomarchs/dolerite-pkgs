@@ -133,7 +133,7 @@ package() {
     "$pkgdir/etc/skel/.config/nvim/lua/plugins/theme.lua"
 
   # Ship the plugin cache once, now that /etc/skel has its copy. Keeping a
-  # second one under /usr/share made dolerite-nvim the largest package in an
+  # second one under /usr/share made dolerite-nvim the largest package in a
   # Dolerite install after noto-fonts-cjk — ~116 MiB installed, ~88 MB of it read
   # off the ISO on every install. config/ stays: migrations read it from there.
   rm -rf "$pkgdir/usr/share/$pkgname/data"

@@ -14,11 +14,11 @@ arch=('any')
 url='https://github.com/omacom/omarchy'
 license=('MIT')
 makedepends=('git')
-source=("dolerite::git+https://github.com/omacom/omarchy.git#commit=${_commit}")
+source=("omarchy::git+https://github.com/omacom/omarchy.git#commit=${_commit}")
 sha256sums=('c2d7fd8154db83267d494a438b660f5efbdcfb00e3ef60683dfba0711d2943b7')
 
 package() {
-  cd "$srcdir/dolerite"
+  cd "$srcdir/omarchy"
 
   local intros
   for intros in themes/*/backgrounds/intros; do
