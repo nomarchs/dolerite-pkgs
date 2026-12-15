@@ -39,7 +39,6 @@ default/fonts/dolerite/dolerite.ttf
 default/hypr/toggles/flags.lua
 default/nautilus-python/extensions/localsend.py
 default/nautilus-python/extensions/transcode.py
-default/tensaku/state.toml
 default/libalpm/hooks/05-dolerite-passwordless-revoke.hook
 applications/example.desktop
 bin/dolerite-debug
