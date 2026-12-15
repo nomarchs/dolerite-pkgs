@@ -85,7 +85,7 @@ while [[ $# -gt 0 ]]; do
     echo "Examples:"
     echo "  $0 --mirror stable"
     echo "  $0 --package yay"
-    echo "  $0 --package yay walker cursor-bin"
+    echo "  $0 --package yay owe omasnap"
     echo ""
     echo "Environment (for CI and resumed builds; defaults keep today's behaviour):"
     echo "  DOLERITE_KEEP_BUILD_WORKSPACE=1   keep build-output and reuse packages already there"

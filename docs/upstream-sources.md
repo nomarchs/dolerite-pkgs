@@ -67,8 +67,7 @@ see the same commit. Values available to `version`:
   commit's own history count, so a release cut on another branch is ignored.
 
 `{version}.r{distance}.g{commit:.7}` gives `1.21.0.r15.gabc1234`, which pacman
-orders above the `1.21.0` release it follows and below `1.21.1`; `omasnap-git`
-uses it. The Dolerite dev pair uses `{version}.r{count}.g{commit:.7}` instead
+orders above the `1.21.0` release it follows and below `1.21.1`. The Dolerite dev pair uses `{version}.r{count}.g{commit:.7}` instead
 because its published history counted every commit and the number must never
 go down.
 
@@ -136,59 +135,31 @@ in `origin` and has no effect on release selection.
 
 | Package | Provider | Upstream |
 |---|---|---|
-| `1password-beta` | debian | [https://downloads.1password.com/linux/debian/amd64/dists/beta/main/binary-amd64/Packages](https://downloads.1password.com/linux/debian/amd64/dists/beta/main/binary-amd64/Packages) |
-| `1password-cli` | json | [https://app-updates.agilebits.com/check/1/0/CLI2/en/0](https://app-updates.agilebits.com/check/1/0/CLI2/en/0) |
 | `aether` | github | [omacom/aether](https://github.com/omacom/aether) |
-| `basecamp-cli` | github | [basecamp/basecamp-cli](https://github.com/basecamp/basecamp-cli) |
-| `claude-code` | regex | [https://downloads.claude.ai/claude-code-releases/latest](https://downloads.claude.ai/claude-code-releases/latest) |
 | `cliamp` | github | [bjarneo/cliamp](https://github.com/bjarneo/cliamp) |
-| `crush-bin` | github | [charmbracelet/crush](https://github.com/charmbracelet/crush) |
-| `cursor-bin` | json | [https://www.cursor.com/api/download?platform=linux-x64&releaseTrack=stable](https://www.cursor.com/api/download?platform=linux-x64&releaseTrack=stable) |
-| `cursor-cli` | regex | [https://cursor.com/install](https://cursor.com/install) |
-| `dbxcli-bin` | github | [dropbox/dbxcli](https://github.com/dropbox/dbxcli) |
-| `dropbox` | redirect | [https://www.dropbox.com/download?plat=lnx.x86_64](https://www.dropbox.com/download?plat=lnx.x86_64) |
-| `dropbox-cli` | regex | [https://linux.dropbox.com/packages/](https://linux.dropbox.com/packages/) |
 | `heroic-games-launcher-bin` | github | [Heroic-Games-Launcher/HeroicGamesLauncher](https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher) |
 | `lib32-nvidia-580xx-utils` | regex | [https://download.nvidia.com/XFree86/Linux-x86_64/](https://download.nvidia.com/XFree86/Linux-x86_64/) |
 | `limine-mkinitcpio-hook` | git_tags | [https://gitlab.com/Zesko/limine-entry-tool.git](https://gitlab.com/Zesko/limine-entry-tool.git) |
 | `limine-snapper-sync` | git_tags | [https://gitlab.com/Zesko/limine-snapper-sync.git](https://gitlab.com/Zesko/limine-snapper-sync.git) |
-| `lmstudio-bin` | regex | [https://lmstudio.ai/download](https://lmstudio.ai/download) |
 | `localsend` | github | [localsend/localsend](https://github.com/localsend/localsend) |
 | `macbook12-spi-driver-dkms` | git_branch | [https://github.com/marc-git/macbook12-spi-driver.git](https://github.com/marc-git/macbook12-spi-driver.git) |
-| `omasnap-git` | git_branch (auto-merge) | [https://github.com/omacom/omasnap.git](https://github.com/omacom/omasnap.git) `main` |
-| `minecraft-launcher` | archive | [https://launcher.mojang.com/download/Minecraft.deb](https://launcher.mojang.com/download/Minecraft.deb) |
-| `nautilus-dropbox` | github | [dropbox/nautilus-dropbox](https://github.com/dropbox/nautilus-dropbox) |
-| `nordvpn-bin` | debian | [https://repo.nordvpn.com/deb/nordvpn/debian/dists/stable/main/binary-amd64/Packages](https://repo.nordvpn.com/deb/nordvpn/debian/dists/stable/main/binary-amd64/Packages) |
 | `nvidia-580xx-utils` | regex | [https://download.nvidia.com/XFree86/Linux-x86_64/](https://download.nvidia.com/XFree86/Linux-x86_64/) |
-| `omarchy-chromium-bin` | github | [omacom/omarchy-chromium](https://github.com/omacom/omarchy-chromium) |
-| `omarchy-emacs` | git_tags | [https://github.com/scottjones/omarchy-emacs.git](https://github.com/scottjones/omarchy-emacs.git) |
 | `omazed` | git_tags | [https://github.com/aps6/omazed.git](https://github.com/aps6/omazed.git) |
 | `once-bin` | github | [basecamp/once](https://github.com/basecamp/once) |
-| `python-mediapipe` | github | [google-ai-edge/mediapipe](https://github.com/google-ai-edge/mediapipe) |
-| `python-sounddevice` | pypi | [sounddevice](https://pypi.org/project/sounddevice/) |
-| `python-terminaltexteffects` | pypi | [terminaltexteffects](https://pypi.org/project/terminaltexteffects/) |
 | `rustdesk` | github | [rustdesk/rustdesk](https://github.com/rustdesk/rustdesk) |
-| `spotify` | debian | [https://repository.spotify.com/dists/testing/non-free/binary-amd64/Packages](https://repository.spotify.com/dists/testing/non-free/binary-amd64/Packages) |
-| `sublime-text-4` | json | [https://www.sublimetext.com/updates/4/stable_update_check](https://www.sublimetext.com/updates/4/stable_update_check) |
 | `ttf-ia-writer` | git_branch | [https://github.com/iaolo/iA-Fonts.git](https://github.com/iaolo/iA-Fonts.git) |
 | `tuxedo-drivers-nocompatcheck-dkms` | git_tags | [https://gitlab.com/kronerm/tuxedo-drivers-nocompatcheck.git](https://gitlab.com/kronerm/tuxedo-drivers-nocompatcheck.git) |
-| `typora` | debian | [https://downloads.typora.io/linux/Packages](https://downloads.typora.io/linux/Packages) |
 | `ufw-docker` | git_tags | [https://github.com/chaifeng/ufw-docker.git](https://github.com/chaifeng/ufw-docker.git) |
 | `vi` | regex | [https://sources.archlinux.org/other/vi/](https://sources.archlinux.org/other/vi/) |
-| `visual-studio-code-bin` | json | [https://update.code.visualstudio.com/api/update/linux-deb-x64/stable/latest](https://update.code.visualstudio.com/api/update/linux-deb-x64/stable/latest) |
-| `walker` | github | [abenz1267/walker](https://github.com/abenz1267/walker) |
 | `xpadneo-dkms` | github | [atar-axis/xpadneo](https://github.com/atar-axis/xpadneo) |
 | `yaru-icon-theme` | git_tags | [https://github.com/ubuntu/yaru.git](https://github.com/ubuntu/yaru.git) |
 | `yay` | github | [Jguer/yay](https://github.com/Jguer/yay) |
-| `yt6801-dkms` | archive | [https://www.motor-comm.com/Cn/Skippower/downloadFile.html?id=1817](https://www.motor-comm.com/Cn/Skippower/downloadFile.html?id=1817) |
 
 ## Existing manual holds
 
-`libfprint-git`, `libretro-cap32-git`, `libretro-database-git`, `libretro-fbneo-git`, `libretro-uae-git`, `libretro-vice-git`, `quickshell-git`, `supergfxctl`.
+`libfprint-git`, `libretro-cap32-git`, `libretro-database-git`, `libretro-fbneo-git`, `libretro-uae-git`, `libretro-vice-git`, `supergfxctl`.
 
 These packages were already excluded from automatic AUR updates. The migration preserves that policy.
-
-`cua-driver-bin` is a deliberate hold: Dolerite bumps it by hand, so a Cua release ships only when a maintainer has verified it. It keeps its `.dolerite/upstream.sh` hook and `min_release_age`, so lifting the hold means removing `"sync": false`. `cua-hyprland-plugin` declares no upstream source, so no automation updates it either.
 
 ## Package-specific boundaries
 
@@ -207,7 +178,7 @@ form only.
 
 ```bash
 bin/sync-upstream                       # Update every package with an upstream hook
-bin/sync-upstream openai-codex-desktop  # Update specific packages
+bin/sync-upstream voxtype-bin           # Update specific packages
 ```
 
 A package declares where its releases come from either as data or, for an
@@ -229,8 +200,7 @@ in `.dolerite/package.json` with no code at all:
 
 `checksums` names the manifest asset the vendor publishes. A vendor publishing
 none sets `"digests": true` instead, and the checksums come from the SHA-256
-digest GitHub's release API reports for every asset — see
-`pkgbuilds/schist-bin/.dolerite/package.json`. Either way the artifacts
+digest GitHub's release API reports for every asset. Either way the artifacts
 themselves are never downloaded.
 
 An architecture may map to an ordered array when its PKGBUILD downloads more
@@ -356,20 +326,8 @@ that is equal or older leaves the package alone, so a vendor rolling a release
 back cannot walk the repository backwards.
 
 Hooks should read checksums from whatever manifest the vendor publishes rather
-than downloading the artifacts — see `pkgbuilds/openai-codex-desktop/.dolerite/upstream.sh`,
-which reads OpenAI's Debian package index and never fetches the 750 MB of debs
-it describes. Hooks honoring `min_release_age` receive the window as
+than downloading the artifacts. Hooks honoring `min_release_age` receive the window as
 `MIN_RELEASE_AGE_SECONDS` and report `published_at` alongside `pkgver`.
-
-`grok-bot` cannot follow that pattern. Cursor's apt index lags the Linux update
-feed the app itself follows, and the feed's digest is for an AppImage.
-`pkgbuilds/grok-bot/.dolerite/upstream.sh` reads the x64 and arm64 feeds, waits
-until both name the same version and commit, and downloads the two `.deb`s at
-that commit only when the version is newer than the recipe. The hook writes
-`_commit` itself: `bin/sync-upstream` rewrites `pkgver` and the checksum arrays,
-not other recipe variables, and the source URL is
-`downloads.cursor.com/grokbot/stable/<commit>/`. An hourly run that is already
-current does not download the debs.
 
 `bin/sync-upstream self-test` runs offline fixture tests over the release
 selection, quarantine backstop, duration parsing, and manifest validation.

@@ -60,7 +60,7 @@ Options:
 
 Examples:
   $0                   # Update every package that declares rebuild_on
-  $0 quickshell-git    # Update specific packages
+  $0 my-package        # Update specific packages
 
 Trigger versions come from the local pacman database. A trigger this
 repository carries for an architecture shadows it, so its version is the

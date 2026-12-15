@@ -1,3 +1,0 @@
-post_install() {
-  echo "Extra Chromium flags go in ~/.config/slap-notes-flags.conf, one per line."
-}

@@ -420,7 +420,7 @@ build_package() {
     mkdir -p "$BUILD_OUTPUT_DIR"
 
     # Copy only the artifacts makepkg declares as outputs. A PKGBUILD may use
-    # another pacman package as a source (schist-bin does); a *.pkg.tar.* glob
+    # another pacman package as a source (linux-firmware-cirrus-dx13260 does); a *.pkg.tar.* glob
     # would mistake that source archive for one of our freshly built packages.
     local -a package_files=()
     mapfile -t package_files < <(makepkg --packagelist)

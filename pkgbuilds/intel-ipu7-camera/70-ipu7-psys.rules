@@ -1,1 +1,0 @@
-KERNEL=="ipu7-psys0", GROUP="root", MODE="0600", SYMLINK+="ipu-psys0"

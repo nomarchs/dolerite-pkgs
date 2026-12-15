@@ -1,6 +1,0 @@
-{
-  "source": "local",
-  "release_ring": "fast",
-  "sync": false,
-  "min_release_age": "24h"
-}
