@@ -14,9 +14,9 @@
 #    provenance only (empty between releases). dolerite and
 #    dolerite-settings must always carry identical _tag/_commit/pkgver/sha256sums.
 pkgname='dolerite'
-_tag='v0.1.0rc4'
-_commit='960eef7056a2b552874f4814cfd50cf74c2eeb0f'
-pkgver=0.1.0rc4
+_tag='v0.1.0rc5'
+_commit='8b720d3dfca83433a8e05b8398e05128863b94ea'
+pkgver=0.1.0rc5
 pkgrel=1
 pkgdesc='Beautiful, modern, and opinionated Arch Linux desktop, based on Omarchy by DHH'
 # The payload is architecture-independent, but the dependency set is not: the
@@ -101,7 +101,7 @@ if [[ -n "${DOLERITE_SRC:-}" ]]; then
   sha256sums=()
 else
   source=("dolerite::git+https://github.com/nomarchs/dolerite.git#commit=${_commit}")
-  sha256sums=('4ee5d73c748ad1addbd58972523eef481b75a1df09fcdbb4fdba330c98cf5559')
+  sha256sums=('6b7b60428b3e1d6b141ced96f489430d5cd7413d0787cc75ccb5bd2f0eac416f')
 fi
 
 prepare() {
