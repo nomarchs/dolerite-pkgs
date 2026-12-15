@@ -52,7 +52,6 @@ files=(
   default/systemd/user/dolerite-sleep-lock.service
   default/systemd/user/dolerite-tailscale-receive.service
   default/systemd/zram-generator.conf.d/90-dolerite.conf
-  default/tensaku/state.toml
   default/uwsm/env.d/10-dolerite
   default/wayland-sessions/dolerite.desktop
   default/xdg-terminal-exec/hyprland-xdg-terminals.list
