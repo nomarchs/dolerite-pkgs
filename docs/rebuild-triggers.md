@@ -2,7 +2,7 @@
 
 ```bash
 bin/sync-rebuilds                       # Bump every package whose dependencies moved
-bin/sync-rebuilds quickshell-git        # Update specific packages
+bin/sync-rebuilds my-package            # Update specific packages
 bin/sync-rebuilds --self-test           # Run the regression tests
 ```
 

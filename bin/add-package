@@ -33,9 +33,9 @@ Options:
 
 Examples:
   $0 yay --source aur
-  $0 spotify --source aur --fast
+  $0 voxtype-bin --source aur --fast
   $0 signal-desktop --source aur --no-sync
-  $0 omarchy-zsh --local --scaffold
+  $0 my-tool --local --scaffold
 EOF
 }
 

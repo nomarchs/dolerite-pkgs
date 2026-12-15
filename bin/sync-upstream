@@ -64,7 +64,7 @@ Commands:
 
 Examples:
   $0                          # Update every package with an upstream source
-  $0 openai-codex-desktop     # Update specific packages
+  $0 voxtype-bin              # Update specific packages
 EOF
 }
 
@@ -796,31 +796,6 @@ EOF
   printf 'pkgver=1.10.0\npkgrel=1\nsha256sums_x86_64=("old")\nsha256sums_aarch64=("old")\n' > "$debpkg/PKGBUILD"
   check "checked-in Debian version avoids source downloads" "{}" "$(debian_upstream_release "$debpkg" | jq -c .)"
 
-  echo "End-to-end Debian sync with the checked-in 1password recipe:"
-  local one_root="$TEMP_DIR/e2e-1password" one_dir one_version=8.12.35
-  mkdir -p "$one_root"
-  cp -a "$BUILD_ROOT/pkgbuilds/1password" "$one_root/1password"
-  one_dir="$one_root/1password"
-  # Keep the real recipe shape, but make the fixture's starting version stable.
-  # Otherwise a routine package update can outrun the mocked release below.
-  sed -i -e 's/^pkgver=.*/pkgver=8.12.34/' -e 's/^pkgrel=.*/pkgrel=2/' "$one_dir/PKGBUILD"
-  debian_fetch_packages() {
-    printf 'Package: 1password\nVersion: %s\n' "$one_version"
-  }
-  upstream_fetch_source() { printf 'remote fixture for %s\n' "$1" > "$2"; }
-  local one_prev_updated=$UPDATED one_prev_failed=$FAILED
-  PKGBUILDS_DIR="$one_root" sync_package 1password >/dev/null 2>&1 || true
-  check "1password sync updates without failures" "updated=1 failed=0" \
-    "updated=$((UPDATED - one_prev_updated)) failed=$((FAILED - one_prev_failed))"
-  check "1password pkgver is the single download version source" "$one_version" \
-    "$(grep -m1 '^pkgver=' "$one_dir/PKGBUILD" | cut -d= -f2-)"
-  check "1password pkgrel resets to 1" "1" \
-    "$(grep -m1 '^pkgrel=' "$one_dir/PKGBUILD" | cut -d= -f2-)"
-  check "1password x86 URL follows the rewritten pkgver" "1password-${one_version}.x64.tar.gz" \
-    "$(CARCH=x86_64 bash -c 'source "$1"; basename "${source_x86_64[0]}"' _ "$one_dir/PKGBUILD")"
-  check "1password ARM URL follows the rewritten pkgver" "1password-${one_version}.arm64.tar.gz" \
-    "$(CARCH=aarch64 bash -c 'source "$1"; basename "${source_aarch64[0]}"' _ "$one_dir/PKGBUILD")"
-
   echo "Quarantine backstop:"
   local rel st
   rel=$(jq -n --arg p "$old2d" '{pkgver: "1.9.0", published_at: $p, sha256sums: {}}')
@@ -1040,13 +1015,6 @@ EOF
   PKGBUILDS_DIR="$e2e_root" sync_package selftest-broken >/dev/null 2>&1 || true
   check "malformed upstream fails the sync instead of skipping" "1" "$((FAILED - prev_failed))"
   FAILED=0
-
-  if ! bash "$BUILD_ROOT/pkgbuilds/cua-driver-bin/.dolerite/upstream-test.sh"; then
-    failures=$((failures + 1))
-  fi
-  if ! bash "$BUILD_ROOT/pkgbuilds/tmog-bin/.dolerite/upstream-test.sh"; then
-    failures=$((failures + 1))
-  fi
 
   echo ""
   if [[ "$failures" -eq 0 ]]; then
