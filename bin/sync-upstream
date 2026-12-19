@@ -965,17 +965,16 @@ EOF
   check "commented arrays hold only the new checksums" "$sum_c $sum_c|$sum_c|package" \
     "$(bash -c 'source "$1"; printf "%s|%s|%s" "${sha256sums_x86_64[*]}" "${sha256sums[*]}" "$(declare -F package)"' _ "$commented")"
 
-  # End to end over the real mise-bin package: its checked-in metadata and
-  # PKGBUILD, the full sync_package path (selection, validation, backstop,
+  # End to end over a real package, the mise-bin recipe kept as a fixture: its
+  # metadata and PKGBUILD, the full sync_package path (selection, validation, backstop,
   # rewrite, read-back verification), with only the two network fetches
   # replaced by mise-shaped fixtures.
-  echo "End-to-end sync_package with the checked-in mise-bin metadata:"
+  echo "End-to-end sync_package with the mise-bin fixture:"
   local e2e_root="$TEMP_DIR/e2e-pkgbuilds"
   mkdir -p "$e2e_root"
-  cp -a "$BUILD_ROOT/pkgbuilds/mise-bin" "$e2e_root/mise-bin"
+  cp -a "$BUILD_ROOT/tests/fixtures/upstream-sync/mise-bin" "$e2e_root/mise-bin"
 
-  # Fixture versions extend the checked-in pkgver so they stay newer no
-  # matter what version the real package is at when the test runs.
+  # Fixture versions extend the recipe's pkgver so they stay newer than it.
   local mise_current mise_aged mise_fresh mise_x64 mise_a64
   mise_current=$(grep -m1 '^pkgver=' "$e2e_root/mise-bin/PKGBUILD" | cut -d= -f2- | tr -d "\"'")
   mise_aged="${mise_current}.90"
